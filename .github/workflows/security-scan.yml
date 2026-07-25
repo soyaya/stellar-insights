@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: rustsec/audit-check@v1
+      - uses: rustsec/audit-check@v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -26,12 +26,16 @@ jobs:
         with:
           node-version: '20'
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
       - name: Root npm audit
         run: npm audit --audit-level=high || true
         working-directory: ./
 
-      - name: Frontend npm audit
-        run: npm audit --audit-level=high || true
+      - name: Frontend pnpm audit
+        run: pnpm audit --audit-level high || true
         working-directory: ./frontend
 
       - name: Mobile npm audit
